@@ -1,7 +1,8 @@
+
 services:
   kafka:
     image: apache/kafka:4.1.2
-    container_name: kafka-see
+    container_name: kafka-sse
     ports:
       - "9092:9092"
     environment:
@@ -30,23 +31,6 @@ services:
       interval: 10s
       timeout: 10s
       retries: 5
-
-  kafka-init:
-    image: apache/kafka:4.1.2
-    container_name: kafka-see-init
-    depends_on:
-      kafka:
-        condition: service_healthy
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        /opt/kafka/bin/kafka-topics.sh \
-          --bootstrap-server kafka:9092 \
-          --create \
-          --if-not-exists \
-          --topic server-sent-events \
-          --partitions 1 \
-          --replication-factor 1
 
 volumes:
   kafka_data:
