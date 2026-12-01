@@ -1,20 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Server Sent Events</title>
-    </head>
-        <body>
-            <h1>SSE Messages</h1>
-            <div id="messages"></div>
+<head>
+    <meta charset="UTF-8">
+    <title>Server Sent Events</title>
+</head>
+<body>
+<h1>SSE Messages</h1>
 
-            <script>
-                const events = new EventSource("/events");
+<h2>Previous Event</h2>
+<div id="previous-event">No previous event</div>
 
-                events.onmessage = (event) => {
-                    document.getElementById("messages").innerHTML +=
-                        `<p>${event.data}</p>`;
-                };
-            </script>
-        </body>
+<h2>Current Event</h2>
+<div id="current-event">Waiting for events...</div>
+
+<script>
+    const events = new EventSource("/events");
+
+    events.onmessage = (event) => {
+        document.getElementById("previous-event").textContent =
+            document.getElementById("current-event").textContent;
+
+        document.getElementById("current-event").textContent =
+            event.data;
+    };
+</script>
+</body>
 </html>
