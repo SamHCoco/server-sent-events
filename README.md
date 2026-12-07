@@ -1,5 +1,7 @@
 # Server-Sent Events (SSE) with Kafka
 
+- Java *21.0.13.1 or later* required to build project.
+
 ## Server-Sent Events (SSE)
 
 - An alternative to HTTP polling that maintains a persistent HTTP connection between the client and server.
